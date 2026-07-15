@@ -1,0 +1,36 @@
+services:
+  candidate-service:
+    build: .
+    container_name: payment-service
+    environment:
+      PROVIDER_URL: http://provider-simulator:8081
+      DEBUG: "false"
+      LOG_LEVEL: INFO
+      DATABASE_URL: sqlite+aiosqlite:///./data/payments.db
+    ports:
+      - "8080:8080"
+    volumes:
+      - candidate-data:/app/data
+    restart: unless-stopped
+    networks:
+      - payment-network
+
+  provider-simulator:
+    image: ghcr.io/fintech-dev-lab/internship-provider-simulator:v0.2.0
+    container_name: provider-simulator
+    environment:
+      CALLBACK_URL: http://candidate-service:8080/receipts
+    ports:
+      - "8081:8081"
+    depends_on:
+      - candidate-service
+    restart: unless-stopped
+    networks:
+      - payment-network
+
+networks:
+  payment-network:
+    driver: bridge
+
+volumes:
+  candidate-data:
