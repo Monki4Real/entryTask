@@ -1,7 +1,3 @@
-# Payment Service
-
-Сервис для обработки платежей с идемпотентностью.
-
 ## Запуск
 ```bash
 docker compose up --build
@@ -19,6 +15,8 @@ docker compose down -v
 ```
 
 Сервис будет доступен: http://localhost:8080
+
+
 Swagger документация: http://localhost:8080/docs
 
 
